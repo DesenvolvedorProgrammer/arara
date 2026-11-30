@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARARA — Olhos em órbita sobre a floresta</title>
+<meta name="description" content="ARARA é uma startup brasileira fictícia de nanossatélites que vigia a Amazônia e avisa desmatamento e queimada em horas. Conceito de site da NH Digital.">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#missao">Pular para o conteúdo</a>
+
+<div class="grain" aria-hidden="true"></div>
+
+<div class="rail" aria-hidden="true">
+  <span class="rail__num mono" data-rail-num>00</span>
+  <span class="rail__track"><i data-rail-fill></i></span>
+  <span class="rail__lbl mono" data-rail-lbl>Início</span>
+</div>
+
+<!-- palco 3D fixo: o satélite acompanha a página inteira -->
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="top" id="top">
+  <a class="logo" href="#inicio" aria-label="ARARA, voltar ao início">
+    <svg viewBox="0 0 40 20" aria-hidden="true"><rect x="16.5" y="3" width="7" height="14" rx="1"/><path d="M15 7.5 2 4.5v9l13-2.4zM25 7.5l13-3v9l-13-2.4z"/></svg>
+    <span>ARARA</span>
+  </a>
+  <nav class="nav" aria-label="Principal">
+    <a href="#missao">Missão</a>
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#para-quem">Para quem</a>
+    <a href="#constelacao">Constelação</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <a class="btn btn--ghost top__cta" href="#demonstracao">Pedir demonstração</a>
+  <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu">
+    <a href="#inicio"><i>00</i>Início</a>
+    <a href="#missao"><i>01</i>Missão</a>
+    <a href="#como-funciona"><i>02</i>Como funciona</a>
+    <a href="#para-quem"><i>03</i>Para quem</a>
+    <a href="#constelacao"><i>04</i>Constelação</a>
+    <a href="#demonstracao"><i>05</i>Demonstração</a>
+    <a href="#contato"><i>06</i>Contato</a>
+  </nav>
+  <p class="mono">Marca fictícia · conceito NH Digital</p>
+</div>
+
+<main>
+
+<!-- 00 · INÍCIO: as asas se abrem com a rolagem -->
+<section class="hero" id="inicio" aria-label="Início">
+  <div class="hero__stage">
+    <div class="hero__word hero__word--ghost" aria-hidden="true"><span>A</span><span>R</span><span>A</span><span>R</span><span>A</span></div>
+    <h1 class="hero__word" aria-label="ARARA"><span>A</span><span>R</span><span>A</span><span>R</span><span>A</span></h1>
+    <div class="hud hud--tl mono">
+      <span>ARARA-1 · satélite de observação</span>
+      <span>Órbita baixa · 525 km</span>
+      <span class="hud__tel">Velocidade <b data-vel>7,59</b> km/s · Período 95 min</span>
+    </div>
+    <div class="hud hud--tr mono" aria-hidden="true">
+      <span>Envergadura</span>
+      <b class="span-val" data-span>0,00 m</b>
+      <span class="span-bar"><i data-span-bar></i></span>
+    </div>
+    <p class="hero__hint mono" aria-hidden="true"><i></i>Role para abrir as asas</p>
+    <div class="hero__copy">
+      <h2 class="hero__title">Olhos em órbita.<br><em>Alerta em horas.</em></h2>
+      <p class="hero__lead">Uma constelação brasileira de nanossatélites que vigia a Amazônia e avisa desmatamento e queimada no celular de quem pode agir.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--red" href="#demonstracao">Pedir demonstração</a>
+        <a class="btn btn--line" href="#como-funciona">Ver como funciona</a>
+      </div>
+    </div>
+    <p class="hero__note mono">Marca fictícia · conceito NH Digital</p>
+  </div>
+</section>
+
+<!-- 01 · MISSÃO: o tempo encolhe -->
+<section class="missao" id="missao">
+  <div class="missao__top">
+    <p class="label mono"><i class="tick"></i>01 — A missão</p>
+    <p class="missao__kicker mono">O problema é o tempo</p>
+  </div>
+
+  <h2 class="missao__title" aria-label="De semanas para horas.">
+    <span class="m-line"><span class="m-de">De</span><span class="m-sem">semanas<i class="m-strike" aria-hidden="true"></i></span></span>
+    <span class="m-line"><span class="m-para">para</span><span class="m-horas">horas<i>.</i></span></span>
+  </h2>
+
+  <div class="tl" aria-hidden="true">
+    <div class="tl__row tl__row--ruler mono"><span></span><div class="tl__ruler"><span style="left:0">D0</span><span style="left:7.14%">D+1</span><span style="left:21.43%">D+3</span><span style="left:50%">D+7</span><span style="left:71.43%">D+10</span><span style="left:100%">D+14</span></div><span></span></div>
+    <div class="tl__row tl__row--old">
+      <span class="tl__name mono">Ciclo comum de monitoramento</span>
+      <div class="tl__track"><i class="tl__bar"></i></div>
+      <span class="tl__val">semanas</span>
+    </div>
+    <div class="tl__row tl__row--new">
+      <span class="tl__name mono"><i class="dot"></i>ARARA</span>
+      <div class="tl__track"><i class="tl__bar"></i><b class="tl__ping"></b></div>
+      <span class="tl__val">horas</span>
+    </div>
+    <p class="tl__fine mono">Escala ilustrativa do conceito</p>
+  </div>
+
+  <div class="missao__body">
+    <p class="big-p">Um alerta que chega depois da derrubada vira só registro. A ARARA nasce para encurtar esse intervalo: <em>mais passagens por dia</em>, leitura automática da imagem e um aviso direto para quem decide.</p>
+    <dl class="specs">
+      <div><dt class="mono">Revisita</dt><dd><b>Várias</b><span>passagens ao dia</span></dd></div>
+      <div><dt class="mono">Resolução</dt><dd><b>3 m</b><span>por pixel</span></dd></div>
+      <div><dt class="mono">Faixa imageada</dt><dd><b>40 km</b><span>por passagem</span></dd></div>
+      <div><dt class="mono">Entrega</dt><dd><b>3 canais</b><span>WhatsApp, painel ou API</span></dd></div>
+    </dl>
+    <p class="fine mono">Especificações do conceito. A ARARA é uma marca fictícia.</p>
+  </div>
+</section>
+
+<!-- 02 · COMO FUNCIONA: a passagem sobre a floresta -->
+<section class="como" id="como-funciona">
+  <div class="como__stage">
+    <canvas class="map" id="map" aria-label="Imagem de satélite simulada de um trecho de floresta, com área de corte raso e foco de calor"></canvas>
+    <svg class="map__over" id="mapOver" aria-hidden="true">
+      <polygon class="poly" points="" />
+      <g class="fire"><circle r="10"/><circle r="22"/></g>
+    </svg>
+    <div class="map__tag map__tag--poly mono" data-poly-tag>Corte raso · 14,2 ha</div>
+    <div class="map__tag map__tag--fire mono" data-fire-tag>Foco de calor</div>
+    <div class="map__vignette"></div>
+
+    <div class="como__head">
+      <p class="label mono"><i class="tick"></i>02 — Como funciona</p>
+      <h2 class="como__title">Uma passagem.<br>Três tempos.</h2>
+    </div>
+
+    <ol class="steps">
+      <li class="step is-on" data-step="0">
+        <span class="step__n mono">01</span>
+        <h3>Ver</h3>
+        <p>A câmera multiespectral fotografa uma faixa de 40 km a cada passagem. A imagem desce para as estações em terra em minutos.</p>
+      </li>
+      <li class="step" data-step="1">
+        <span class="step__n mono">02</span>
+        <h3>Entender</h3>
+        <p>Um modelo treinado com imagens da própria floresta compara a passagem de hoje com as anteriores e marca o que mudou: corte raso, degradação ou foco de calor.</p>
+      </li>
+      <li class="step" data-step="2">
+        <span class="step__n mono">03</span>
+        <h3>Avisar</h3>
+        <p>O alerta sai com polígono, área, horário e grau de confiança, e chega pelo WhatsApp, pelo painel ou direto na sua API.</p>
+      </li>
+    </ol>
+
+    <div class="hudmap mono" aria-hidden="true">
+      <span>Passagem 0412</span>
+      <span data-clock>03:12:08</span>
+      <span>9,4127° S · 55,8831° O</span>
+      <span class="scale"><i></i>500 m</span>
+    </div>
+
+    <div class="alert" aria-hidden="true">
+      <div class="alert__top mono"><span class="dot"></span>ARARA · agora</div>
+      <p class="alert__t">Alerta 0412 · Corte raso</p>
+      <p class="alert__b">14,2 ha detectados às 03h12 numa área monitorada. Confiança alta. Foco de calor a 600 m.</p>
+      <div class="alert__meta mono"><span>Polígono</span><span>Área</span><span>Horário</span><span>Confiança</span></div>
+    </div>
+    <p class="como__note mono">Imagem simulada para demonstração</p>
+  </div>
+</section>
+
+<!-- 03 · PARA QUEM -->
+<section class="quem" id="para-quem">
+  <div class="quem__head">
+    <p class="label mono"><i class="tick"></i>03 — Para quem</p>
+    <h2 class="quem__title">Quem precisa<br>saber <em>primeiro.</em></h2>
+  </div>
+  <div class="tiles">
+    <article class="tile" data-mode="1">
+      <div class="tile__img"><img alt="Imagem simulada de lavouras ao lado da floresta" data-tile="1"><i class="tile__scan"></i></div>
+      <p class="tile__meta mono"><span>IMG 0412-A</span><span>1:15.000</span></p>
+      <h3>Agro e cadeias de suprimento</h3>
+      <p>Comprovar, fazenda por fazenda, que a soja, o gado e a madeira vêm de área sem desmatamento novo.</p>
+    </article>
+    <article class="tile" data-mode="3">
+      <div class="tile__img"><img alt="Imagem simulada de rio cortando a floresta" data-tile="3"><i class="tile__scan"></i></div>
+      <p class="tile__meta mono"><span>IMG 0412-B</span><span>1:40.000</span></p>
+      <h3>Prefeituras e estados</h3>
+      <p>Fiscalizar o território com alerta diário e mandar a equipe de campo para onde a mudança acabou de acontecer.</p>
+    </article>
+    <article class="tile" data-mode="2">
+      <div class="tile__img"><img alt="Imagem simulada de área queimada com fumaça" data-tile="2"><i class="tile__scan"></i></div>
+      <p class="tile__meta mono"><span>IMG 0412-C</span><span>1:20.000</span></p>
+      <h3>Seguradoras e bancos</h3>
+      <p>Acompanhar áreas financiadas e seguradas com dados de queimada e corte, sem esperar a vistoria.</p>
+    </article>
+    <article class="tile" data-mode="0">
+      <div class="tile__img"><img alt="Imagem simulada de floresta fechada" data-tile="0"><i class="tile__scan"></i></div>
+      <p class="tile__meta mono"><span>IMG 0412-D</span><span>1:10.000</span></p>
+      <h3>Territórios e organizações</h3>
+      <p>Dar a quem vive e protege a floresta um aviso no celular, com o ponto exato no mapa.</p>
+    </article>
+  </div>
+  <p class="fine mono quem__fine">Imagens simuladas por computador para esta demonstração.</p>
+</section>
+
+<!-- 04 · CONSTELAÇÃO -->
+<section class="const" id="constelacao">
+  <div class="const__stage">
+    <div class="const__head">
+      <p class="label mono"><i class="tick"></i>04 — Constelação</p>
+      <h2 class="const__title">Um olho vê pouco.<br><em>Doze veem o dia inteiro.</em></h2>
+    </div>
+    <div class="orbit" aria-hidden="true">
+      <svg viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <radialGradient id="g-earth" cx="50%" cy="2%" r="86%">
+            <stop offset="0" stop-color="#1b4f74"/><stop offset=".38" stop-color="#0d2c47"/>
+            <stop offset=".72" stop-color="#071526"/><stop offset="1" stop-color="#05070a"/>
+          </radialGradient>
+          <linearGradient id="g-ring" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#eceae3" stop-opacity="0"/>
+            <stop offset=".22" stop-color="#eceae3" stop-opacity=".30"/>
+            <stop offset=".78" stop-color="#eceae3" stop-opacity=".30"/>
+            <stop offset="1" stop-color="#eceae3" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="c-earth"><path d="M-80 646 Q500 300 1080 646 Z"/></clipPath>
+          <filter id="f-glow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="5" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="f-haze" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="13"/></filter>
+        </defs>
+
+        <!-- atmosfera acima do limbo -->
+        <path class="o-haze" d="M-80 646 Q500 300 1080 646" filter="url(#f-haze)"/>
+        <!-- disco da Terra -->
+        <path class="o-earth" d="M-80 646 Q500 300 1080 646 Z" fill="url(#g-earth)"/>
+        <g clip-path="url(#c-earth)">
+          <g class="o-land" filter="url(#f-haze)">
+            <ellipse cx="430" cy="470" rx="150" ry="58" transform="rotate(-9 430 470)"/>
+            <ellipse cx="300" cy="545" rx="110" ry="40" transform="rotate(6 300 545)"/>
+            <ellipse cx="620" cy="505" rx="96" ry="34" transform="rotate(-14 620 505)"/>
+            <ellipse cx="790" cy="585" rx="130" ry="40" transform="rotate(8 790 585)"/>
+            <ellipse cx="170" cy="610" rx="120" ry="36"/>
+          </g>
+          <g class="o-cities"></g>
+          <path class="o-terminator" d="M980 300 Q860 640 1080 760 L1080 300 Z"/>
+        </g>
+        <!-- linha do horizonte -->
+        <path class="o-limb" d="M-80 646 Q500 300 1080 646"/>
+
+        <!-- planos orbitais -->
+        <ellipse class="o-ring" cx="500" cy="560" rx="470" ry="300" stroke="url(#g-ring)"/>
+        <ellipse class="o-ring" cx="500" cy="560" rx="470" ry="300" stroke="url(#g-ring)" transform="rotate(-14 500 560)"/>
+        <ellipse class="o-ring" cx="500" cy="560" rx="470" ry="300" stroke="url(#g-ring)" transform="rotate(14 500 560)"/>
+
+        <!-- cota de altitude -->
+        <path class="o-alt" d="M60 258 H940"/>
+        <text class="o-alt-lbl" x="60" y="244">ÓRBITA BAIXA · 525 KM</text>
+        <text class="o-alt-lbl" x="940" y="244" text-anchor="end">PERÍODO 95 MIN</text>
+
+        <!-- rastro de passagem, faixa imageada e satélites -->
+        <g class="o-sweeps"></g>
+        <g class="o-beam"></g>
+        <g class="o-dots"></g>
+      </svg>
+    </div>
+    <div class="count">
+      <b class="count__n" data-count>01</b>
+      <span class="mono">satélites em órbita<br>no plano do conceito</span>
+    </div>
+    <ol class="phases">
+      <li class="phase is-on"><span class="mono">Fase 1</span><b>ARARA-1</b><p>Satélite de demonstração. Valida a câmera, o modelo e o alerta.</p></li>
+      <li class="phase"><span class="mono">Fase 2</span><b>4 satélites</b><p>Revisita diária em toda a Amazônia Legal.</p></li>
+      <li class="phase"><span class="mono">Fase 3</span><b>12 satélites</b><p>Várias passagens por dia sobre o mesmo ponto.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 05 · DEMONSTRAÇÃO -->
+<section class="demo" id="demonstracao">
+  <div class="demo__head">
+    <p class="label mono"><i class="tick tick--ink"></i>05 — Demonstração</p>
+    <h2 class="demo__title">Agende uma<br><span>passagem.</span></h2>
+    <p class="demo__lead">Conte o que você precisa vigiar. A demonstração usa a sua área real no mapa.</p>
+  </div>
+
+  <form class="demo__form" id="demoForm" novalidate>
+    <fieldset class="field">
+      <legend class="mono">Você representa</legend>
+      <div class="chips" data-group="org" role="radiogroup">
+        <button type="button" class="chip is-on" role="radio" aria-checked="true" data-v="Agro e cadeia de suprimento">Agro</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-v="Prefeitura ou estado">Prefeitura ou estado</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-v="Seguradora ou banco">Seguradora ou banco</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-v="Território ou organização">Território ou ONG</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-v="Outro">Outro</button>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label class="mono" for="area">Área a monitorar</label>
+      <div class="range">
+        <input type="range" id="area" min="0" max="100" value="38">
+        <output class="range__out" for="area" data-area>12.000 ha</output>
+      </div>
+    </div>
+
+    <fieldset class="field">
+      <legend class="mono">Receber os alertas por</legend>
+      <div class="chips" data-group="canal" data-multi>
+        <button type="button" class="chip is-on" aria-pressed="true" data-v="WhatsApp">WhatsApp</button>
+        <button type="button" class="chip" aria-pressed="false" data-v="Painel web">Painel web</button>
+        <button type="button" class="chip" aria-pressed="false" data-v="API">API</button>
+      </div>
+    </fieldset>
+
+    <div class="row">
+      <div class="field"><label class="mono" for="nome">Seu nome</label><input id="nome" name="nome" autocomplete="name" required></div>
+      <div class="field"><label class="mono" for="org">Organização</label><input id="org" name="org" autocomplete="organization" required></div>
+    </div>
+    <div class="field"><label class="mono" for="email">E-mail de trabalho</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+  </form>
+
+  <aside class="ticket" aria-live="polite">
+    <p class="ticket__top mono"><span>Pedido de passagem</span><span data-ticket-n>Nº 0413</span></p>
+    <dl class="ticket__list">
+      <div><dt class="mono">Organização</dt><dd data-t="org">Agro e cadeia de suprimento</dd></div>
+      <div><dt class="mono">Área</dt><dd data-t="area">12.000 ha</dd></div>
+      <div><dt class="mono">Canais</dt><dd data-t="canal">WhatsApp</dd></div>
+      <div><dt class="mono">Contato</dt><dd data-t="contato">—</dd></div>
+    </dl>
+    <div class="ticket__orbit" aria-hidden="true"><i></i></div>
+    <button class="btn btn--red ticket__go" type="button" data-go disabled>Gerar pedido</button>
+    <p class="ticket__hint mono" data-hint>Preencha nome, organização e e-mail.</p>
+    <div class="ticket__done" data-done hidden>
+      <p><b>Pedido pronto.</b> A ARARA é uma marca fictícia, então o envio está desligado nesta demonstração. Num site real, este botão manda o pedido direto para o e-mail ou o WhatsApp da empresa.</p>
+      <pre data-out></pre>
+      <button class="btn btn--line-light" type="button" data-copy>Copiar texto</button>
+    </div>
+  </aside>
+</section>
+
+<!-- 06 · CONTATO -->
+<section class="contato" id="contato">
+  <p class="label mono"><i class="tick"></i>06 — Contato</p>
+  <h2 class="contato__word" aria-label="Contato"><span>C</span><span>O</span><span>N</span><span>T</span><span>A</span><span>T</span><span>O</span></h2>
+  <div class="contato__grid">
+    <div><p class="mono">Comercial</p><p>[e-mail comercial]</p></div>
+    <div><p class="mono">Imprensa e investidores</p><p>[e-mail de imprensa]</p></div>
+    <div><p class="mono">Base</p><p>[cidade da sede]</p></div>
+    <div><p class="mono">Demonstração</p><p><a class="ulink" href="#demonstracao">Agendar uma passagem</a></p></div>
+  </div>
+  <p class="fine mono">Marca fictícia: os canais ficam entre colchetes. Num site real, entram os canais oficiais confirmados, com links que funcionam.</p>
+</section>
+
+<!-- FECHAMENTO: o satélite volta para a órbita -->
+<section class="fim" aria-label="Encerramento">
+  <div class="fim__stage">
+    <p class="fim__line">A floresta tem<br>quem <em>olhe por ela.</em></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__word" aria-hidden="true">ARARA</div>
+  <div class="foot__row">
+    <nav aria-label="Rodapé">
+      <a href="#missao">Missão</a><a href="#como-funciona">Como funciona</a><a href="#para-quem">Para quem</a><a href="#constelacao">Constelação</a><a href="#demonstracao">Demonstração</a><a href="#contato">Contato</a>
+    </nav>
+    <p class="mono">ARARA é uma marca fictícia criada pela NH Digital como demonstração de site. Especificações, números e endereços são ilustrativos. Imagens de satélite e modelo 3D gerados por computador.</p>
+  </div>
+</footer>
+
+<a class="mbar btn btn--red" href="#demonstracao">Pedir demonstração</a>
+
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script src="lib/lenis.min.js"></script>
+<script src="lib/arara3d.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
